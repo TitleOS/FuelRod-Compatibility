@@ -1,0 +1,113 @@
+name: Game report
+description: How a game I haven't tested runs, or doesn't
+title: "[TITLE ID] Game name (Xbox One or Windows): how far it gets"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying a game. Reports that it works help as much as reports that it doesn't.
+
+        Put the game's title ID first in the title, so that a search finds earlier reports of it:
+        `[4156082F] Marvel: Ultimate Alliance 2 (Windows): playable, saves work`.
+        `make_game.py` writes the title ID and the media ID to `LaunchArguments.txt` in the package.
+
+        Please don't attach game files, `xbdm`, keys or your 360 profile. The profile contains your XUID and gamertag.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Its name as the game shows it, and its region.
+      placeholder: 'Marvel: Ultimate Alliance 2, USA'
+    validations:
+      required: true
+  - type: input
+    id: ids
+    attributes:
+      label: Title ID and media ID
+      description: From the package's LaunchArguments.txt.
+      placeholder: titleId=4156082F, mediaId=39b3e2c9-0000-0000-0000-00004156082f
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Game format
+      options:
+        - 360 disc (Extracted/XEX)
+        - 360 Games on Demand
+        - Xbox Live Arcade
+        - Original Xbox disc (Extracted/XBE)
+        - Homebrew
+        - Other (say which below)
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you ran it
+      options:
+        - Xbox One devkit (FuelRod-Sideload)
+        - Xbox One devkit, original Xbox (FuelRod-Sideload-OG)
+        - Windows (FuelRod-Sideload-PC)
+        - Windows, original Xbox (FuelRod-Sideload-OG-PC)
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: The console model, or for Windows the graphics card and its driver version.
+      placeholder: Xbox One X / Radeon RX 6600, driver 25.10.1
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How far it gets
+      options:
+        - Does not start
+        - Crashes or hangs before the menu
+        - Reaches the menu
+        - Playable, with problems
+        - Playable
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The make_game.py command
+      description: As you ran it. Say also if you added a title update with --include_tu.
+      render: shell
+      placeholder: python tools\make_game.py --pc ..\360\MyGame\default.xex --profile <file>
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DurangoNuclearReactor release version
+      description: The version of the release you downloaded, as its GitHub releases page shows it.
+      placeholder: v1.0
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What happens
+      description: The last thing that worked and what happened next. Add screenshots for anything graphical.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Xbox One: make the package again with --verbose, capture the devkit's debug output and run it through
+        `python tools/read_log.py <log> --package <package>`.
+        Windows: set FUELROD_EMU_LOG=5 before you start Emu.exe and attach `stdout.txt` from
+        `%LOCALAPPDATA%\<package identity>\logs`, for example FuelRodPC. Drag the file here if it is long.
+      render: text
+  - type: checkboxes
+    id: nothing-private
+    attributes:
+      label: Before you send it
+      options:
+        - label: The report has no game files, keys, xbdm or 360 profile in it.
+          required: true
