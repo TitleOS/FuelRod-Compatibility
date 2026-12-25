@@ -14,12 +14,16 @@ it's solid.
 
 ## Games
 
+Titles were personally tested on my Ryzen 5 5600G's iGPU with 8GB of shared memory configured in my UEFI. Your results may vary depending on your hardware.
+If they do, please file a report following the steps below under **Reporting a game**.
+
 | Game | Title ID | Platform | Status | Notes |
 |---|---|---|---|---|
 | Marvel: Ultimate Alliance 2 | 4156082F | Xbox One | Playable | Videos, menus, 3D cutscenes and the start of the first level. Saves with a 360 profile (`--profile`), also after a restart. I played only the first minutes |
 | Marvel: Ultimate Alliance 2 | 4156082F | Windows | Playable | The first level with the right colours and no lag. Saves and loads with a 360 profile and asks for no sign-in. Sound works too |
 | Iron Man | 534507F2 | Xbox One | Playable | With title update 1 (`--include_tu`). Menus, the opening scene and the first level all draw right. I played only the start |
 | Iron Man | 534507F2 | Windows | Playable | With title update 1. Gameplay, graphics, menu music, sound effects and voice lines all work. On the first run, the floor can be missing its textures and look transparent for a few seconds. It then loads in and everything is fine, probably because the shader cache is still being built. It also runs with Enrichment (`--enhanced_xam`), and its pop-ups show |
+| Minecraft: Xbox 360 Edition | 584111F7 | Windows | Playable | With the title update. The main menu, the tutorial world and the item pictures all draw right. It runs as the trial version. I played only the start |
 | Spider-Man: Edge of Time | 415608B2 | Xbox One | Playable, with problems | The graphics have no glitches, but the frame rate drops in spikes, most of all in bigger scenes. I tried it only on an original Xbox One; a One X or Series console may run it better, and nobody has tested one yet |
 | Spider-Man: Edge of Time | 415608B2 | Windows | Playable, with problems | The first level and two of the 2099 levels play okay, with the right lighting, fog, shadows and textures, and no lag. Sound works too. The emulator ignores the loop points of sounds, so some looping sounds can stop after one play. I haven't played past those levels |
 | X-Men Origins: Wolverine | 41560816 | Windows | Playable | The intro videos, the main menu and the first jungle level, with the right lighting and sound. I played only the start |
